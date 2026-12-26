@@ -1,0 +1,79 @@
+{
+  "label": "C++17 port of Layer 1-2: controlled synthetic simulation on CPU (not real hardware)",
+  "seed": 42,
+  "fault_input": "faults_seed42.bin (exact NumPy PCG64 seed=42 realisation exported by export_faults.py)",
+  "baseline": {
+      "power_ripple_peak_to_peak_kw": 54.4000,
+      "power_ripple_peak_to_peak_pct_maxp": 40.0000,
+      "max_slew_kw_per_ms": 1088.0000,
+      "p99_slew_kw_per_ms": 0.0000,
+      "droop_induced_slowdown_events": 67,
+      "fault_isolation_time_mean_us": 202011.165,
+      "fault_isolation_time_p99_us": 324993.981,
+      "straggler_isolation_time_mean_us": 277395.809,
+      "flappy_link_isolation_time_mean_us": 12429.979,
+      "step_latency_p50_ms": 384.1264,
+      "step_latency_p99_ms": 437.7739,
+      "step_latency_mean_ms": 377.0023,
+      "total_time_ms": 75400.4651,
+      "straggler_events": 508,
+      "flappy_link_events": 202,
+      "capacity_factor_standins": 1.000000,
+      "false_positive_isolations": 0,
+      "effective_throughput_pct_ideal": 26.5250,
+      "effective_throughput_pct_ideal_ignoring_standins": 26.5250
+    },
+  "tam0_layer12": {
+      "power_ripple_peak_to_peak_kw": 54.3017,
+      "power_ripple_peak_to_peak_pct_maxp": 39.9277,
+      "max_slew_kw_per_ms": 134.0342,
+      "p99_slew_kw_per_ms": 3.9213,
+      "droop_induced_slowdown_events": 0,
+      "fault_isolation_time_mean_us": 14667.561,
+      "fault_isolation_time_p99_us": 20300.800,
+      "straggler_isolation_time_mean_us": 20300.800,
+      "flappy_link_isolation_time_mean_us": 500.800,
+      "step_latency_p50_ms": 135.0016,
+      "step_latency_p99_ms": 135.8016,
+      "step_latency_mean_ms": 134.7228,
+      "total_time_ms": 26944.5595,
+      "straggler_events": 508,
+      "flappy_link_events": 202,
+      "capacity_factor_standins": 0.980000,
+      "false_positive_isolations": 104,
+      "ups_conversion_loss_frac": 0.015,
+      "pacing_spread_ms_per_step": 14.000,
+      "effective_throughput_pct_ideal": 72.7420,
+      "effective_throughput_pct_ideal_ignoring_standins": 74.2265
+    },
+  "wall_clock": {
+    "cpp_full_sim_baseline_plus_tam0_best_ms": 236.447,
+    "cpp_full_sim_baseline_plus_tam0_median_ms": 238.402,
+    "cpp_baseline_best_ms": 49.591,
+    "cpp_tam0_best_ms": 186.856,
+    "python_layer12_wall_ms": -1.000,
+    "speedup_python_over_cpp_best": -1.000,
+    "note": "Python wall includes interpreter startup + NumPy import + RNG generation; C++ wall is simulation only (fault file loaded beforehand)"
+  },
+  "hot_path_latency": {
+    "iterations": 100000,
+    "clock": "std::chrono::steady_clock",
+    "step_scope_veto256_hotflush256_masterclock_tick": {"p50_ns": 906.000, "p99_ns": 1088.000, "p999_ns": 1340.004, "max_ns": 33124.000, "mean_ns": 910.362, "p50_us": 0.906, "p99_us": 1.088, "p999_us": 1.340, "max_us": 33.124},
+    "decision_scope_1node_veto_1link_hotflush_1tick": {"p50_ns": 32.000, "p99_ns": 44.000, "p999_ns": 55.000, "max_ns": 6424.000, "mean_ns": 32.699, "p50_us": 0.032, "p99_us": 0.044, "p999_us": 0.055, "max_us": 6.424},
+    "timer_overhead_empty_region": {"p50_ns": 29.000, "p99_ns": 30.000, "p999_ns": 31.000, "max_ns": 245.000, "mean_ns": 29.062, "p50_us": 0.029, "p99_us": 0.030, "p999_us": 0.031, "max_us": 0.245}
+    ,"step_scope_p99_under_1us": false,
+    "decision_scope_p99_under_1us": true
+  },
+  "self_tests": {
+    "passed": 7, "total": 7,
+    "cases": [
+      {"name": "zero_droops_tam0", "pass": true, "detail": "tam0 droops=0 baseline droops=67"},
+      {"name": "slew_reduction_ge_85pct", "pass": true, "detail": "baseline=1088.00 tam0=134.03 reduction_pct=87.68"},
+      {"name": "throughput_improvement", "pass": true, "detail": "baseline=26.5250 tam0=72.7420"},
+      {"name": "deterministic_repeatability_2_runs", "pass": true, "detail": "baseline and tam0 results identical across 2 runs"},
+      {"name": "veto_p0_correctness", "pass": true, "detail": "vetoed_nodes=508 sim_straggler_events=508 deadline_ms=100 switch_ms=100.301"},
+      {"name": "hot_flush_correctness", "pass": true, "detail": "flapped link rerouted with 0.5008 ms added; healthy link untouched"},
+      {"name": "parity_with_python_reference_seed42", "pass": true, "detail": "compares key metrics to benchmark_results.json layer12"}
+    ]
+  }
+}

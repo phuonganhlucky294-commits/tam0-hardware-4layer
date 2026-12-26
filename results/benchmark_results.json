@@ -1,0 +1,189 @@
+{
+  "seed": 42,
+  "label": "controlled synthetic simulations on CPU (not real hardware / not large models)",
+  "layer12_hardware_faults": {
+    "label": "controlled synthetic simulation on CPU (not real 220k GB300 hardware)",
+    "seed": 42,
+    "config": {
+      "nodes": 256,
+      "steps": 200,
+      "maxp_kw_per_rack": 136.0,
+      "compute_phase_frac_maxp": 0.9,
+      "comm_phase_frac_maxp": 0.5,
+      "flap_prob_per_link_step": 0.004,
+      "straggler_frac": 0.02,
+      "straggler_active_prob": 0.5,
+      "straggler_slowdown": [
+        3.0,
+        5.0
+      ],
+      "tam0_groups": 8,
+      "tam0_group_offset_ms": 2.0,
+      "rc_tau_ms": 4.0
+    },
+    "fault_anchor": {
+      "note": "public reference anchors for context only; the simulation above is synthetic and not calibrated to these logs",
+      "meta_llama3_405b": {
+        "cluster_gpus": 16384,
+        "run_days": 54,
+        "unexpected_interruptions": 419,
+        "gpu_hbm_fault_share_pct": 58.7,
+        "network_link_fault_share_pct": 4.1,
+        "source": "Meta, The Llama 3 Herd of Models (2024), training reliability section"
+      },
+      "spacex_gb300": {
+        "cluster_gpus": 220000,
+        "power_transients": "50% -> 90% MaxP phase transitions (compute vs communication)",
+        "links": "flappy links"
+      }
+    },
+    "baseline": {
+      "power_ripple_peak_to_peak_kw": 54.4,
+      "power_ripple_peak_to_peak_pct_maxp": 40.0,
+      "max_slew_kw_per_ms": 1088.0,
+      "p99_slew_kw_per_ms": 0.0,
+      "droop_induced_slowdown_events": 67,
+      "fault_isolation_time_mean_us": 202011.165,
+      "fault_isolation_time_p99_us": 324993.981,
+      "straggler_isolation_time_mean_us": 277395.809,
+      "flappy_link_isolation_time_mean_us": 12429.979,
+      "step_latency_p50_ms": 384.1264,
+      "step_latency_p99_ms": 437.7739,
+      "step_latency_mean_ms": 377.0023,
+      "total_time_ms": 75400.4651,
+      "straggler_events": 508,
+      "flappy_link_events": 202,
+      "capacity_factor_standins": 1.0,
+      "false_positive_isolations": 0,
+      "effective_throughput_pct_ideal": 26.525,
+      "effective_throughput_pct_ideal_ignoring_standins": 26.525
+    },
+    "tam0_layer12": {
+      "power_ripple_peak_to_peak_kw": 54.3017,
+      "power_ripple_peak_to_peak_pct_maxp": 39.9277,
+      "max_slew_kw_per_ms": 134.0342,
+      "p99_slew_kw_per_ms": 3.9213,
+      "droop_induced_slowdown_events": 0,
+      "fault_isolation_time_mean_us": 14667.561,
+      "fault_isolation_time_p99_us": 20300.8,
+      "straggler_isolation_time_mean_us": 20300.8,
+      "flappy_link_isolation_time_mean_us": 500.8,
+      "step_latency_p50_ms": 135.0016,
+      "step_latency_p99_ms": 135.8016,
+      "step_latency_mean_ms": 134.7228,
+      "total_time_ms": 26944.5595,
+      "straggler_events": 508,
+      "flappy_link_events": 202,
+      "capacity_factor_standins": 0.98,
+      "false_positive_isolations": 104,
+      "ups_conversion_loss_frac": 0.015,
+      "pacing_spread_ms_per_step": 14.0,
+      "effective_throughput_pct_ideal": 72.742,
+      "effective_throughput_pct_ideal_ignoring_standins": 74.2265
+    },
+    "honest_overheads_tam0": {
+      "pacing_spread_ms_per_step": 14.0,
+      "pacing_control_overhead_ms_per_step": 0.2,
+      "standin_capacity_reserved_frac": 0.02,
+      "ups_conversion_loss_frac": 0.015,
+      "false_positive_isolations": 104,
+      "hotflush_reroute_ms_per_flap": 0.5
+    }
+  },
+  "layer3_dynamic_looping": {
+    "label": "controlled synthetic simulation on CPU (small NumPy looped residual core)",
+    "task": "modular arithmetic mod 11: easy 1-hop (x+a), hard 2-hop (x+a+b); Fourier-feature inputs",
+    "seed": 42,
+    "split_sizes": {
+      "train": 1016,
+      "val": 217,
+      "test": 219
+    },
+    "systems": {
+      "unlooped_k1": {
+        "easy_acc": 1.0,
+        "hard_acc": 0.969849,
+        "overall_acc": 0.972603,
+        "mean_k": 1.0,
+        "effective_compute_cost": 1.0,
+        "kv_proxy": 1.0
+      },
+      "fixed_looped_k2": {
+        "easy_acc": 1.0,
+        "hard_acc": 0.984925,
+        "overall_acc": 0.986301,
+        "mean_k": 2.0,
+        "effective_compute_cost": 2.0,
+        "kv_proxy": 2.0
+      },
+      "dynamic_looping_k1to3": {
+        "easy_acc": 1.0,
+        "hard_acc": 1.0,
+        "overall_acc": 1.0,
+        "mean_k": 1.0,
+        "mean_k_easy": 1.0,
+        "mean_k_hard": 1.0,
+        "k_histogram": {
+          "1": 219,
+          "2": 0,
+          "3": 0
+        },
+        "effective_compute_cost": 1.03,
+        "kv_proxy": 1.0,
+        "router_overhead_frac_of_one_core_pass": 0.03,
+        "margin_threshold_selected_on_val": 0.0,
+        "forced_depth_acc": {
+          "1": 1.0,
+          "2": 0.995434,
+          "3": 0.986301
+        }
+      }
+    },
+    "note": "On this structured task one core pass already generalises to both 1-hop and 2-hop, so the margin router exits early on most inputs; compute saving is measured against fixed k=2."
+  },
+  "layer4_distillation_gate": {
+    "label": "controlled synthetic simulation on CPU (NumPy teacher/student distillation)",
+    "seed": 42,
+    "split_sizes": {
+      "train": 1016,
+      "val": 217,
+      "test": 219
+    },
+    "teacher_looped_k2_clean_test_acc": 0.990868,
+    "poison_fraction_of_teacher_batches": 0.2,
+    "poison_type": "teacher target distribution cyclically shifted by +3 mod 11",
+    "systems": {
+      "direct_student": {
+        "clean_test_acc": 0.744292,
+        "poisoned_batch_rejection_rate": null,
+        "false_reject_rate": null,
+        "gate_overhead_ms": 0.0,
+        "rollback_count": 0
+      },
+      "naive_distillation_poisoned_no_gate": {
+        "clean_test_acc": 0.543379,
+        "poisoned_batch_rejection_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "gate_overhead_ms": 0.0,
+        "rollback_count": 0
+      },
+      "distillation_with_layer4_gate": {
+        "clean_test_acc": 0.703196,
+        "poisoned_batch_rejection_rate": 1.0,
+        "false_reject_rate": 0.0,
+        "gate_overhead_ms": 0.374702,
+        "gate_total_ms": 899.285,
+        "rollback_count": 526,
+        "poisoned_batches": 526,
+        "clean_batches": 1874,
+        "kl_anomaly_threshold": 0.10812
+      }
+    }
+  },
+  "runtime_s": {
+    "layer12": 0.738,
+    "layer3": 3.52,
+    "layer4": 4.532,
+    "total": 8.79
+  }
+}
