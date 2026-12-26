@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.bin
+cpp/tam0_layer12_bench
+tam0_layer12_bench
+*.o
+*.a
+*.so
+python/benchmark_results.json
+python/benchmark_summary.md
+cpp/cpp_benchmark_results.json
+.DS_Store
+.venv/
+venv/
